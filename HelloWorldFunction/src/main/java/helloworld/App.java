@@ -27,12 +27,12 @@ public class App implements RequestHandler<APIGatewayProxyRequestEvent, APIGatew
                 .withHeaders(headers);
         try {
             final String pageContents = this.getPageContents("https://checkip.amazonaws.com");
-            String output = String.format("{ \"message\": \"hello canary\", \"location\": \"%s\" }", pageContents);
+            String output = String.format("{ \"message\": \"hello sam-accelerate\", \"location\": \"%s\" }", pageContents);
 
-            throw new IllegalArgumentException("My bad #2");
-//            return response
-//                    .withStatusCode(200)
-//                    .withBody(output);
+//            throw new IllegalArgumentException("My bad #2");
+            return response
+                    .withStatusCode(200)
+                    .withBody(output);
         } catch (IOException e) {
             return response
                     .withBody("{}")
