@@ -29,7 +29,7 @@ public class App implements RequestHandler<APIGatewayProxyRequestEvent, APIGatew
             final String pageContents = this.getPageContents("https://checkip.amazonaws.com");
             String output = String.format("{ \"message\": \"hello canary\", \"location\": \"%s\" }", pageContents);
 
-            throw new IllegalArgumentException("My bad");
+            throw new IllegalArgumentException("My bad #2");
 //            return response
 //                    .withStatusCode(200)
 //                    .withBody(output);
